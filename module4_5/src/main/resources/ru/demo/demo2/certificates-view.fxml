@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="10" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ru.demo.demo2.controller.CertificatesController">
+    <padding><Insets bottom="15" left="15" right="15" top="15"/></padding>
+    
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label style="-fx-font-size: 18px; -fx-font-weight: bold;" text="Сертификаты"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <TextField fx:id="searchField" promptText="Поиск по номеру или волонтёру..." prefWidth="280" styleClass="search-field"/>
+    </HBox>
+    
+    <TableView fx:id="certificatesTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="idColumn" prefWidth="50" text="ID"/>
+            <TableColumn fx:id="certNumberColumn" prefWidth="150" text="Номер"/>
+            <TableColumn fx:id="volunteerColumn" prefWidth="180" text="Волонтёр"/>
+            <TableColumn fx:id="fromDateColumn" prefWidth="100" text="С"/>
+            <TableColumn fx:id="toDateColumn" prefWidth="100" text="По"/>
+            <TableColumn fx:id="totalHoursColumn" prefWidth="80" text="Часы"/>
+            <TableColumn fx:id="issuedAtColumn" prefWidth="100" text="Выдан"/>
+        </columns>
+    </TableView>
+    
+    <Label fx:id="recordCountLabel" styleClass="record-count-label" text="Выбрано: 0 | Всего: 0"/>
+    
+    <HBox spacing="20">
+        <VBox spacing="10" HBox.hgrow="ALWAYS">
+            <Label style="-fx-font-weight: bold;" text="Генерация"/>
+            <GridPane hgap="10" vgap="5">
+                <Label text="Волонтёр:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                <ComboBox fx:id="volunteerComboBox" prefWidth="200" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                <Label text="С:" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                <DatePicker fx:id="fromDatePicker" prefWidth="120" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                <Label text="По:" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+                <DatePicker fx:id="toDatePicker" prefWidth="120" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+                <Button onAction="#onGenerate" style="-fx-background-color: #2196F3; -fx-text-fill: white;" text="Создать" GridPane.columnIndex="3" GridPane.rowIndex="1"/>
+            </GridPane>
+        </VBox>
+        <Separator orientation="VERTICAL"/>
+        <VBox spacing="10">
+            <Label style="-fx-font-weight: bold;" text="Проверка"/>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <VBox spacing="5">
+                    <Label text="Номер:"/>
+                    <TextField fx:id="verifyCertNumberField" prefWidth="180"/>
+                </VBox>
+                <VBox spacing="5">
+                    <Label text=" "/>
+                    <Button onAction="#onVerify" style="-fx-background-color: #FF9800; -fx-text-fill: white;" text="Проверить"/>
+                </VBox>
+            </HBox>
+            <Label fx:id="verifyResultLabel" wrapText="true" prefHeight="60" maxWidth="280" style="-fx-font-size: 12px;"/>
+        </VBox>
+        <Separator orientation="VERTICAL"/>
+        <VBox spacing="5" alignment="TOP_CENTER">
+            <Label style="-fx-font-weight: bold;" text="QR-код"/>
+            <ImageView fx:id="qrImageView" fitHeight="150" fitWidth="150" preserveRatio="true" style="-fx-border-color: lightgray; -fx-border-width: 1;"/>
+        </VBox>
+    </HBox>
+    <HBox spacing="10">
+        <Button onAction="#onDelete" prefWidth="100" text="Удалить"/>
+        <Button onAction="#onClear" prefWidth="100" text="Очистить"/>
+    </HBox>
+</VBox>

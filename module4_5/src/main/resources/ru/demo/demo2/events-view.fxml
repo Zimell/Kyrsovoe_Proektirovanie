@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="10" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ru.demo.demo2.controller.EventsController">
+    <padding>
+        <Insets bottom="15" left="15" right="15" top="15"/>
+    </padding>
+    
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label style="-fx-font-size: 18px; -fx-font-weight: bold;" text="Мероприятия"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <TextField fx:id="searchField" promptText="Поиск по названию, месту, организатору, типу..." prefWidth="350" styleClass="search-field"/>
+    </HBox>
+    
+    <TableView fx:id="eventsTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="idColumn" prefWidth="50" text="ID"/>
+            <TableColumn fx:id="titleColumn" prefWidth="200" text="Название"/>
+            <TableColumn fx:id="datetimeColumn" prefWidth="150" text="Дата и время"/>
+            <TableColumn fx:id="locationColumn" prefWidth="200" text="Место"/>
+            <TableColumn fx:id="typeColumn" prefWidth="120" text="Тип"/>
+            <TableColumn fx:id="organizerColumn" prefWidth="150" text="Организатор"/>
+        </columns>
+    </TableView>
+    
+    <Label fx:id="recordCountLabel" styleClass="record-count-label" text="Выбрано: 0 | Всего: 0"/>
+    
+    <HBox spacing="10">
+        <VBox spacing="5">
+            <Label text="Название:"/>
+            <TextField fx:id="titleField" prefWidth="200"/>
+        </VBox>
+        <VBox spacing="5">
+            <Label text="Дата:"/>
+            <DatePicker fx:id="datePicker" prefWidth="130"/>
+        </VBox>
+        <VBox spacing="5">
+            <Label text="Время:"/>
+            <HBox spacing="5">
+                <Spinner fx:id="hourSpinner" prefWidth="70"/>
+                <Label text=":"/>
+                <Spinner fx:id="minuteSpinner" prefWidth="70"/>
+            </HBox>
+        </VBox>
+        <VBox spacing="5">
+            <Label text="Место:"/>
+            <TextField fx:id="locationField" prefWidth="200"/>
+        </VBox>
+    </HBox>
+    
+    <HBox spacing="10">
+        <VBox spacing="5">
+            <Label text="Тип мероприятия:"/>
+            <ComboBox fx:id="typeComboBox" prefWidth="200"/>
+        </VBox>
+        <VBox spacing="5">
+            <Label text="Организатор:"/>
+            <TextField fx:id="organizerField" prefWidth="200"/>
+        </VBox>
+    </HBox>
+    
+    <HBox spacing="10">
+        <Button onAction="#onAdd" prefWidth="100" text="Добавить"/>
+        <Button onAction="#onUpdate" prefWidth="100" text="Изменить"/>
+        <Button onAction="#onDelete" prefWidth="100" text="Удалить"/>
+        <Button onAction="#onClear" prefWidth="100" text="Очистить"/>
+    </HBox>
+</VBox>

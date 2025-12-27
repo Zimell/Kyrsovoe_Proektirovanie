@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="10" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ru.demo.demo2.controller.VolunteersController">
+    <padding>
+        <Insets bottom="15" left="15" right="15" top="15"/>
+    </padding>
+    
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label style="-fx-font-size: 18px; -fx-font-weight: bold;" text="Волонтёры"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <TextField fx:id="searchField" promptText="Поиск по ФИО, телефону, email..." prefWidth="300" styleClass="search-field"/>
+    </HBox>
+    
+    <TableView fx:id="volunteersTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="idColumn" prefWidth="50" text="ID"/>
+            <TableColumn fx:id="fioColumn" prefWidth="200" text="ФИО"/>
+            <TableColumn fx:id="birthDateColumn" prefWidth="120" text="Дата рождения"/>
+            <TableColumn fx:id="phoneColumn" prefWidth="130" text="Телефон"/>
+            <TableColumn fx:id="emailColumn" prefWidth="180" text="Email"/>
+            <TableColumn fx:id="registeredAtColumn" prefWidth="120" text="Дата регистрации"/>
+        </columns>
+    </TableView>
+    
+    <Label fx:id="recordCountLabel" styleClass="record-count-label" text="Выбрано: 0 | Всего: 0"/>
+    
+    <HBox spacing="10">
+        <VBox spacing="5">
+            <Label text="ФИО:"/>
+            <TextField fx:id="fioField" prefWidth="250"/>
+        </VBox>
+        <VBox spacing="5">
+            <Label text="Дата рождения:"/>
+            <DatePicker fx:id="birthDatePicker" prefWidth="150"/>
+        </VBox>
+        <VBox spacing="5">
+            <Label text="Телефон:"/>
+            <TextField fx:id="phoneField" prefWidth="150"/>
+        </VBox>
+        <VBox spacing="5">
+            <Label text="Email:"/>
+            <TextField fx:id="emailField" prefWidth="200"/>
+        </VBox>
+    </HBox>
+    
+    <HBox spacing="10">
+        <Button onAction="#onAdd" prefWidth="100" text="Добавить"/>
+        <Button onAction="#onUpdate" prefWidth="100" text="Изменить"/>
+        <Button onAction="#onDelete" prefWidth="100" text="Удалить"/>
+        <Button onAction="#onClear" prefWidth="100" text="Очистить"/>
+    </HBox>
+</VBox>

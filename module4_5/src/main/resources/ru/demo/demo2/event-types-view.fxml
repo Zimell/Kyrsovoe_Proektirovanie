@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="10" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ru.demo.demo2.controller.EventTypesController">
+    <padding>
+        <Insets bottom="15" left="15" right="15" top="15"/>
+    </padding>
+    
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label style="-fx-font-size: 18px; -fx-font-weight: bold;" text="Типы мероприятий"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <TextField fx:id="searchField" promptText="Поиск по названию..." prefWidth="250" styleClass="search-field"/>
+    </HBox>
+    
+    <TableView fx:id="typesTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="idColumn" prefWidth="80" text="ID"/>
+            <TableColumn fx:id="typeNameColumn" prefWidth="300" text="Название типа"/>
+        </columns>
+    </TableView>
+    
+    <Label fx:id="recordCountLabel" styleClass="record-count-label" text="Выбрано: 0 | Всего: 0"/>
+    
+    <HBox spacing="10">
+        <VBox spacing="5">
+            <Label text="Название типа:"/>
+            <TextField fx:id="typeNameField" prefWidth="300"/>
+        </VBox>
+    </HBox>
+    
+    <HBox spacing="10">
+        <Button onAction="#onAdd" prefWidth="100" text="Добавить"/>
+        <Button onAction="#onUpdate" prefWidth="100" text="Изменить"/>
+        <Button onAction="#onDelete" prefWidth="100" text="Удалить"/>
+        <Button onAction="#onClear" prefWidth="100" text="Очистить"/>
+    </HBox>
+</VBox>

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="10" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ru.demo.demo2.controller.ParticipationsController">
+    <padding>
+        <Insets bottom="15" left="15" right="15" top="15"/>
+    </padding>
+    
+    <HBox spacing="20" alignment="CENTER_LEFT">
+        <Label style="-fx-font-size: 18px; -fx-font-weight: bold;" text="Учёт участия (Модуль 1)"/>
+        <CheckBox fx:id="showUnconfirmedOnly" text="Только неподтверждённые"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <TextField fx:id="searchField" promptText="Поиск по волонтёру, мероприятию, куратору..." prefWidth="320" styleClass="search-field"/>
+    </HBox>
+    
+    <TableView fx:id="participationsTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="idColumn" prefWidth="50" text="ID"/>
+            <TableColumn fx:id="volunteerColumn" prefWidth="180" text="Волонтёр"/>
+            <TableColumn fx:id="eventColumn" prefWidth="200" text="Мероприятие"/>
+            <TableColumn fx:id="hoursColumn" prefWidth="80" text="Часы"/>
+            <TableColumn fx:id="confirmedColumn" prefWidth="100" text="Подтверждено"/>
+            <TableColumn fx:id="confirmedByColumn" prefWidth="150" text="Куратор"/>
+            <TableColumn fx:id="confirmedAtColumn" prefWidth="150" text="Дата подтверждения"/>
+        </columns>
+    </TableView>
+    
+    <Label fx:id="recordCountLabel" styleClass="record-count-label" text="Выбрано: 0 | Всего: 0"/>
+    
+    <GridPane hgap="10" vgap="5">
+        <Label text="Волонтёр:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+        <ComboBox fx:id="volunteerComboBox" prefWidth="200" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+        
+        <Label text="Мероприятие:" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+        <ComboBox fx:id="eventComboBox" prefWidth="250" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+        
+        <Label text="Часы:" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+        <Spinner fx:id="hoursSpinner" prefWidth="100" editable="true" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+        
+        <Label text="ФИО куратора:" GridPane.columnIndex="3" GridPane.rowIndex="0"/>
+        <TextField fx:id="curatorField" prefWidth="200" GridPane.columnIndex="3" GridPane.rowIndex="1"/>
+    </GridPane>
+    
+    <HBox spacing="10">
+        <Button onAction="#onAdd" prefWidth="100" text="Добавить"/>
+        <Button onAction="#onUpdate" prefWidth="100" text="Изменить"/>
+        <Button onAction="#onDelete" prefWidth="100" text="Удалить"/>
+        <Button onAction="#onConfirm" prefWidth="120" style="-fx-background-color: #4CAF50; -fx-text-fill: white;" text="Подтвердить"/>
+        <Button onAction="#onClear" prefWidth="100" text="Очистить"/>
+    </HBox>
+</VBox>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.*?>
+
+<StackPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ru.demo.demo2.controller.MainMenuController">
+    <BorderPane fx:id="mainContainer">
+        <top>
+            <HBox style="-fx-background-color: #ffffff; -fx-padding: 10; -fx-border-width: 0 0 1 0; -fx-border-color: #cccccc;">
+                <Button fx:id="menuButton" onAction="#toggleMenu" style="-fx-background-color: transparent; -fx-text-fill: #000000; -fx-font-size: 16px;" text="Меню">
+                    <HBox.margin>
+                        <Insets right="10.0"/>
+                    </HBox.margin>
+                </Button>
+                <Label style="-fx-font-size: 18px; -fx-font-weight: bold;" text="Учёт волонтёрских часов"/>
+            </HBox>
+        </top>
+    </BorderPane>
+
+    <VBox fx:id="drawer" managed="false" maxWidth="220" prefWidth="220" spacing="0" style="-fx-background-color: #ffffff; -fx-border-width: 0 1 0 0; -fx-border-color: #cccccc;" translateX="-220" StackPane.alignment="CENTER_LEFT">
+        <HBox style="-fx-background-color: #f0f0f0; -fx-padding: 10 15; -fx-border-width: 0 0 1 0; -fx-border-color: #cccccc;" HBox.hgrow="ALWAYS">
+            <Label style="-fx-text-fill: #000000; -fx-font-size: 16px; -fx-font-weight: bold;" text="Навигация" HBox.hgrow="ALWAYS"/>
+            <Button onAction="#toggleMenu" style="-fx-background-color: transparent; -fx-text-fill: #000000; -fx-font-size: 14px;" text="X"/>
+        </HBox>
+        
+        <Button onAction="#onVolunteersClick" prefWidth="220" style="-fx-background-color: transparent; -fx-text-fill: #000000; -fx-alignment: CENTER_LEFT; -fx-padding: 12; -fx-border-width: 0 0 1 0; -fx-border-color: #e0e0e0;" text="Волонтёры"/>
+        <Button onAction="#onEventTypesClick" prefWidth="220" style="-fx-background-color: transparent; -fx-text-fill: #000000; -fx-alignment: CENTER_LEFT; -fx-padding: 12; -fx-border-width: 0 0 1 0; -fx-border-color: #e0e0e0;" text="Типы мероприятий"/>
+        <Button onAction="#onEventsClick" prefWidth="220" style="-fx-background-color: transparent; -fx-text-fill: #000000; -fx-alignment: CENTER_LEFT; -fx-padding: 12; -fx-border-width: 0 0 1 0; -fx-border-color: #e0e0e0;" text="Мероприятия"/>
+        <Button onAction="#onParticipationsClick" prefWidth="220" style="-fx-background-color: transparent; -fx-text-fill: #000000; -fx-alignment: CENTER_LEFT; -fx-padding: 12; -fx-border-width: 0 0 1 0; -fx-border-color: #e0e0e0;" text="Учёт участия"/>
+        <Button onAction="#onCertificatesClick" prefWidth="220" style="-fx-background-color: transparent; -fx-text-fill: #000000; -fx-alignment: CENTER_LEFT; -fx-padding: 12; -fx-border-width: 0 0 1 0; -fx-border-color: #e0e0e0;" text="Сертификаты"/>
+        <Button onAction="#onStatisticsClick" prefWidth="220" style="-fx-background-color: transparent; -fx-text-fill: #000000; -fx-alignment: CENTER_LEFT; -fx-padding: 12; -fx-border-width: 0 0 1 0; -fx-border-color: #e0e0e0;" text="Статистика"/>
+    </VBox>
+</StackPane>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="10" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ru.demo.demo2.controller.StatisticsController">
+    <padding>
+        <Insets bottom="15" left="15" right="15" top="15"/>
+    </padding>
+    
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label style="-fx-font-size: 18px; -fx-font-weight: bold;" text="Статистика волонтёров"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button onAction="#onRefresh" prefWidth="100" text="Обновить"/>
+    </HBox>
+    
+    <TableView fx:id="statsTable" prefHeight="250" VBox.vgrow="SOMETIMES">
+        <columns>
+            <TableColumn fx:id="fioColumn" prefWidth="350" text="Волонтёр"/>
+            <TableColumn fx:id="eventsCountColumn" prefWidth="200" text="Кол-во мероприятий"/>
+            <TableColumn fx:id="confirmedHoursColumn" prefWidth="220" text="Подтверждённые часы"/>
+            <TableColumn fx:id="totalHoursColumn" prefWidth="150" text="Всего часов"/>
+        </columns>
+    </TableView>
+    
+    <Label fx:id="recordCountLabel" styleClass="record-count-label" text="Выбрано: 0 | Всего: 0"/>
+    
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Динамика участия волонтёра:"/>
+        <ComboBox fx:id="volunteerComboBox" prefWidth="250"/>
+        <Button onAction="#onClearChart" text="Очистить график"/>
+    </HBox>
+    
+    <BarChart fx:id="monthlyChart" VBox.vgrow="ALWAYS">
+        <xAxis>
+            <CategoryAxis fx:id="xAxis"/>
+        </xAxis>
+        <yAxis>
+            <NumberAxis fx:id="yAxis"/>
+        </yAxis>
+    </BarChart>
+</VBox>
